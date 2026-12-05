@@ -1,0 +1,19 @@
+name: DirtyFragShell
+options:
+  bundleIdPrefix: com.df
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  DirtyFragShell:
+    type: application
+    platform: iOS
+    sources: [DirtyFragShell]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.df.root.shell
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: DirtyFrag
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
