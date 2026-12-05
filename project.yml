@@ -2,7 +2,7 @@ name: DirtyFragShell
 options:
   bundleIdPrefix: com.df
   deploymentTarget:
-    iOS: "16.0"
+    iOS: "17.0"
 targets:
   DirtyFragShell:
     type: application
@@ -17,3 +17,12 @@ targets:
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
         TARGETED_DEVICE_FAMILY: "1"
         CODE_SIGN_STYLE: Automatic
+schemes:
+  DirtyFragShell:
+    build:
+      targets:
+        DirtyFragShell: all
+    run:
+      config: Release
+    archive:
+      config: Release
