@@ -11,12 +11,22 @@ jobs:
       - uses: actions/checkout@v4
       - run: brew install xcodegen
       - run: xcodegen generate
+      - run: xcodebuild -project DirtyFragShell.xcodeproj -list
       - run: |
-          xcodebuild -project DirtyFragShell.xcodeproj \
-            -scheme DirtyFragShell -configuration Release \
+          set -x
+          xcodebuild build \
+            -project DirtyFragShell.xcodeproj \
+            -scheme DirtyFragShell \
+            -configuration Release \
+            -sdk iphoneos \
             -destination 'generic/platform=iOS' \
             -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGN_STYLE=Manual \
+            DEVELOPMENT_TEAM="" \
+            PROVISIONING_PROFILE_SPECIFIER=""
       - run: |
           mkdir -p out/Payload
           cp -R build/Build/Products/Release-iphoneos/DirtyFragShell.app out/Payload/
@@ -25,3 +35,4 @@ jobs:
         with:
           name: DirtyFragShell-ipa
           path: DirtyFragShell-unsigned.ipa
+          if-no-files-found: error
